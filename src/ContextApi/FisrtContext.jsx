@@ -1,3 +1,4 @@
+import authFetch from "../utils/authFetch";
 import { useContext, createContext, useState } from "react";
 
 const BASE_URL = "https://uniator-backend.onrender.com/mern-revision/v1";
@@ -16,7 +17,7 @@ export default function AppContextProvider({ children }) {
         // console.log("requestes", URL);
 
         try {
-            const result = await fetch(URL, {
+            const result = await authFetch(URL, {
                 method: "POST",
                 credentials: "include", //Ensures cookies are sent and received
                 headers: { "Content-Type": "application/json" },
@@ -41,7 +42,7 @@ export default function AppContextProvider({ children }) {
     
             // console.log("GET URL:", newUrl);
     
-            const result = await fetch(newUrl, {
+            const result = await authFetch(newUrl, {
                 method: "GET",
                 credentials: "include",
                 headers: { "Content-Type": "application/json" },
@@ -72,7 +73,7 @@ export default function AppContextProvider({ children }) {
         console.log("id context mein aya", courseId)
         try {
             const NewUrl = `${BASE_URL}/put/${Api_url}/${courseId}`
-            const response = await fetch(NewUrl, {
+            const response = await authFetch(NewUrl, {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json",

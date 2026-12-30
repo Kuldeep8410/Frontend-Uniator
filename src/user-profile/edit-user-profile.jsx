@@ -1,3 +1,4 @@
+import authFetch from "../utils/authFetch";
 import { useState, useEffect } from "react";
 import { FaUser, FaEnvelope, FaMapMarkerAlt, FaGithub, FaLinkedin, FaCode, FaFileAlt, FaSave, FaTimes, FaPlus, FaTrash } from "react-icons/fa";
 import { toast, ToastContainer } from 'react-toastify';
@@ -80,7 +81,7 @@ function UpdateProfile() {
                 skills: skillsArray.length > 0 ? skillsArray : existingData.skills || [],
             };
 
-            const response = await fetch(`https://uniator-backend.onrender.com/mern-revision/v1/put/update-user-profile?email=${userData.email}`, {
+            const response = await authFetch(`https://uniator-backend.onrender.com/mern-revision/v1/put/update-user-profile?email=${userData.email}`, {
                 method: "PUT",
                 credentials: "include",
                 headers: {

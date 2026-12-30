@@ -1,3 +1,4 @@
+import authFetch from "../utils/authFetch";
 import { useEffect, useState } from "react";
 import { RiDeleteBin5Fill } from "react-icons/ri";
 import { ToastContainer,toast } from "react-toastify";
@@ -16,7 +17,7 @@ function DeleteCourse({ props }) {
     const deleteCourse = async (courseIs) => {        
         try {
             setLoading(true);
-            const response = await fetch(`${BASE_URl}/delete-course/${props}`, {
+            const response = await authFetch(`${BASE_URl}/delete-course/${props}`, {
                 method: "DELETE",
                 credentials: "include",
                 headers: {
@@ -26,6 +27,9 @@ function DeleteCourse({ props }) {
 
             if (!response.ok) {
                 // console.log("response",response)
+                const error = await response.json();
+                toast.error(error.message);
+                setLoading(false);
                 return response
             }
 
