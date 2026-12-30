@@ -1,3 +1,4 @@
+import authFetch from "../utils/authFetch";
 import { useState } from "react";
 import Loader from "../UiComponents/Loader";
 import { toast, ToastContainer } from "react-toastify";
@@ -33,7 +34,7 @@ function AddEntryExitQr() {
         try {
             setLoading(true); 
 
-            const response = await fetch(`${BASE_URL}/put/addordetails`, {
+            const response = await authFetch(`${BASE_URL}/put/addordetails`, {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json",
