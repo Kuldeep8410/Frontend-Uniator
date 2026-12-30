@@ -31,12 +31,6 @@ function Pop_up({ close }) {
     <p>Password: <span className="font-mono">123456</span></p>
   </div>
 
-  <div>
-    <p><span className="font-medium">Admin</span></p>
-    <p>Email: <span className="font-mono">administrator@gmail.com</span></p>
-    <p>Password: <span className="font-mono">123456</span></p>
-  </div>
-
   <p className="text-xs text-gray-500 mt-2">
     ⚠️ These credentials are for testing purposes only.
   </p>
