@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { UserPen, ChevronDown } from 'lucide-react';
-import toggle from 'daisyui/components/toggle';
 
 const ProfileIcon = ({ imageUrl, profileUrl, alt = "Profile" }) => {
     const [toggle, setToggle] = useState(false)
