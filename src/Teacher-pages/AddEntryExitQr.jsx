@@ -1,3 +1,4 @@
+import authFetch from "../utils/authFetch";
 import { useState } from "react";
 import { toast } from "react-toastify";
 import Loader from "../UiComponents/Loader";
@@ -42,7 +43,7 @@ function AddEntryExitQr() { //  Don't use async here! may cause infinite render
         console.log("Admin Email:", AdminEmail);
 
         try {
-            const response = await fetch(`${BASE_URL}/put/addordetails`, {
+            const response = await authFetch(`${BASE_URL}/put/addordetails`, {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json",
