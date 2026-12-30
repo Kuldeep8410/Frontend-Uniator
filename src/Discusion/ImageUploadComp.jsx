@@ -1,3 +1,4 @@
+import authFetch from "../utils/authFetch";
 import { useEffect, useState } from "react";
 import { RiImageFill } from "react-icons/ri";
 
@@ -62,7 +63,7 @@ function ImageUpload() {
 
 
         try {
-            const response = await fetch(Upload_Url, {
+            const response = await authFetch(Upload_Url, {
                 method: "POST",
                 body: formData,
             });
